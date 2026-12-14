@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { activityCreateDescription } from './create';
+import { handleApiError } from '../../errorHandling';
 
 const showOnlyForActivities = {
 	resource: ['activity'],
@@ -24,6 +25,9 @@ export const activityDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/post-activity',
+					},
+					output: {
+						postReceive: [handleApiError],
 					},
 				},
 			},

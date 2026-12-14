@@ -2,6 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { addGiftToBody, treePlantAdditionalFields, treePlantDescription } from './plant';
 import { treeContributeVcuDescription } from './contributeVcu';
 import { treeSimplifyDescription, treeSimplifyOutput } from './simplify';
+import { handleApiError } from '../../errorHandling';
 
 const showOnlyForTrees = {
 	resource: ['tree'],
@@ -29,7 +30,7 @@ export const treeDescription: INodeProperties[] = [
 						url: '/v1/offset-by-tonne',
 					},
 					output: {
-						postReceive: treeSimplifyOutput,
+						postReceive: [handleApiError, ...treeSimplifyOutput],
 					},
 				},
 			},
@@ -47,7 +48,7 @@ export const treeDescription: INodeProperties[] = [
 						preSend: [addGiftToBody],
 					},
 					output: {
-						postReceive: treeSimplifyOutput,
+						postReceive: [handleApiError, ...treeSimplifyOutput],
 					},
 				},
 			},

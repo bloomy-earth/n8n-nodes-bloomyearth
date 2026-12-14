@@ -43,6 +43,7 @@ export class BloomyEarth implements INodeType {
 		],
 		requestDefaults: {
 			baseURL: 'https://api.bloomy.earth',
+			ignoreHttpStatusErrors: { ignore: true, except: [401] },
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',

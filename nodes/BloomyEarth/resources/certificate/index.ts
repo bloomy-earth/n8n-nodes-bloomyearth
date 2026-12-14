@@ -1,6 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { certificateGetManyDescription } from './getAll';
 import { certificateGetDescription, certificateSimplifyOutput } from './get';
+import { handleApiError } from '../../errorHandling';
 
 const showOnlyForCertificates = {
 	resource: ['certificate'],
@@ -27,7 +28,7 @@ export const certificateDescription: INodeProperties[] = [
 						url: '=/v1/certificates/{{ toPathSegment($parameter.certificateId) }}',
 					},
 					output: {
-						postReceive: certificateSimplifyOutput,
+						postReceive: [handleApiError, ...certificateSimplifyOutput],
 					},
 				},
 			},
@@ -43,6 +44,7 @@ export const certificateDescription: INodeProperties[] = [
 					},
 					output: {
 						postReceive: [
+							handleApiError,
 							{
 								type: 'rootProperty',
 								properties: {
