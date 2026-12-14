@@ -47,6 +47,14 @@ authenticated user.
 
 ## Operations
 
+> **The node runs once per input item.** This is how every n8n node works: if the
+> previous node returns 10 items, the operation below runs 10 times. For planting
+> and contributions that means 10 plantings and 10 credit deductions.
+>
+> To run it only once, open the node's **Settings** tab and turn on
+> **Execute Once**, or reduce the input to a single item first (for example with a
+> Limit node).
+
 ### Tree
 
 | Operation | Description |
