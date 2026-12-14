@@ -1,35 +1,57 @@
 {
-  "name": "n8n-nodes-bloomyearth",
-  "version": "0.1.1",
-  "description": "Official n8n node for Bloomy Earth – tree planting, carbon offsetting, and credit balance via API.",
-  "license": "MIT",
-  "author": "Bloomy Earth <contact@bloomy.earth>",
-  "keywords": [
-    "n8n-community-node-package",
-    "n8n",
-    "bloomy earth",
-    "tree planting",
-    "carbon offset",
-    "climate",
-    "api"
-  ],
-  "main": "dist/nodes/BloomyEarth/BloomyEarth.node.js",
-  "scripts": {
-    "build": "tsc && mkdir -p dist/nodes/BloomyEarth && cp nodes/BloomyEarth/bloomyEarth.svg dist/nodes/BloomyEarth/bloomyEarth.svg",
-    "prepare": "npm run build"
-  },
-  "dependencies": {},
-  "devDependencies": {
-    "typescript": "^5.0.0",
-    "n8n-core": "^1.0.0",
-    "n8n-workflow": "^1.0.0"
-  },
-  "n8n": {
-    "credentials": [
-      "dist/credentials/BloomyEarthApi.credentials.js"
-    ],
-    "nodes": [
-      "dist/nodes/BloomyEarth/BloomyEarth.node.js"
-    ]
-  }
+	"name": "n8n-nodes-bloomyearth",
+	"version": "1.0.0",
+	"description": "Official n8n node for Bloomy Earth – plant trees, contribute to verified climate projects, and track tree credits and certificates.",
+	"license": "MIT",
+	"homepage": "https://bloomy.earth",
+	"keywords": [
+		"n8n-community-node-package",
+		"bloomy earth",
+		"tree planting",
+		"carbon contribution",
+		"climate contribution",
+		"climate",
+		"impact"
+	],
+	"author": {
+		"name": "Bloomy Earth",
+		"email": "contact@bloomy.earth"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/bloomy-earth/n8n-nodes-bloomyearth.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/BloomyEarthApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/BloomyEarth/BloomyEarth.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.5.6",
+		"eslint": "9.32.0",
+		"n8n-workflow": "^3.5.3",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
 }
