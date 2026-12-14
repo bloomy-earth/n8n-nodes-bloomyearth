@@ -1,6 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { addGiftToBody, treePlantDescription } from './plant';
+import { addGiftToBody, treePlantAdditionalFields, treePlantDescription } from './plant';
 import { treeContributeVcuDescription } from './contributeVcu';
+import { treeSimplifyDescription, treeSimplifyOutput } from './simplify';
 
 const showOnlyForTrees = {
 	resource: ['tree'],
@@ -17,6 +18,22 @@ export const treeDescription: INodeProperties[] = [
 		},
 		options: [
 			{
+				name: 'Contribute VCU',
+				value: 'contributeVcu',
+				action: 'Contribute VCU',
+				description:
+					'Contribute 1 VCS-certified VCU and plant 20 trees with one of the Bloomy Earth planting partners',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/offset-by-tonne',
+					},
+					output: {
+						postReceive: treeSimplifyOutput,
+					},
+				},
+			},
+			{
 				name: 'Plant Trees',
 				value: 'plant',
 				action: 'Plant trees',
@@ -29,18 +46,8 @@ export const treeDescription: INodeProperties[] = [
 					send: {
 						preSend: [addGiftToBody],
 					},
-				},
-			},
-			{
-				name: 'Contribute a VCU',
-				value: 'contributeVcu',
-				action: 'Contribute a VCU',
-				description:
-					'Contribute 1 VCS-certified VCU and plant 20 trees with one of the Bloomy Earth planting partners',
-				routing: {
-					request: {
-						method: 'POST',
-						url: '/v1/offset-by-tonne',
+					output: {
+						postReceive: treeSimplifyOutput,
 					},
 				},
 			},
@@ -49,4 +56,6 @@ export const treeDescription: INodeProperties[] = [
 	},
 	...treePlantDescription,
 	...treeContributeVcuDescription,
+	...treeSimplifyDescription,
+	...treePlantAdditionalFields,
 ];

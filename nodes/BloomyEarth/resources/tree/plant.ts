@@ -1,8 +1,9 @@
-import type {
-	IDataObject,
-	IExecuteSingleFunctions,
-	IHttpRequestOptions,
-	INodeProperties,
+import {
+	NodeOperationError,
+	type IDataObject,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type INodeProperties,
 } from 'n8n-workflow';
 
 const showOnlyForTreePlant = {
@@ -46,14 +47,15 @@ export const treePlantDescription: INodeProperties[] = [
 		},
 		options: [
 			{
-				name: 'Plant a Tree',
-				value: 'organization',
-				description: 'Plant trees for yourself: the trees and the certificate belong to your organization',
-			},
-			{
 				name: 'Gift a Tree',
 				value: 'gift',
 				description: 'Offer the trees as a gift and send the certificate to someone else',
+			},
+			{
+				name: 'Plant a Tree',
+				value: 'organization',
+				description:
+					'Plant trees for yourself: the trees and the certificate belong to your organization',
 			},
 		],
 		default: 'organization',
@@ -68,6 +70,7 @@ export const treePlantDescription: INodeProperties[] = [
 		},
 		default: '',
 		required: true,
+		placeholder: 'e.g. Nathan Smith',
 		description: 'Name of the person or organization receiving the gift, shown on the certificate',
 	},
 	{
@@ -79,22 +82,12 @@ export const treePlantDescription: INodeProperties[] = [
 		},
 		default: '',
 		required: true,
-		placeholder: 'name@email.com',
+		placeholder: 'e.g. nathan@example.com',
 		description: 'Email address the gift certificate is sent to',
 	},
-	{
-		displayName: 'Gift Message',
-		name: 'giftMessage',
-		type: 'string',
-		displayOptions: {
-			show: showOnlyForTreeGift,
-		},
-		typeOptions: {
-			rows: 3,
-		},
-		default: '',
-		description: 'Optional personal message included in the gift email',
-	},
+];
+
+export const treePlantAdditionalFields: INodeProperties[] = [
 	{
 		displayName: 'Additional Fields',
 		name: 'additionalFields',
@@ -106,11 +99,27 @@ export const treePlantDescription: INodeProperties[] = [
 		},
 		options: [
 			{
+				displayName: 'Gift Message',
+				name: 'giftMessage',
+				type: 'string',
+				displayOptions: {
+					show: {
+						plantFor: ['gift'],
+					},
+				},
+				typeOptions: {
+					rows: 3,
+				},
+				default: '',
+				placeholder: 'e.g. A gift that grows!',
+				description: 'Personal message included in the gift email',
+			},
+			{
 				displayName: 'Project ID',
 				name: 'projectId',
 				type: 'string',
 				default: '',
-				placeholder: '2056',
+				placeholder: 'e.g. 2056',
 				routing: {
 					send: {
 						type: 'body',
@@ -131,7 +140,7 @@ export const treePlantDescription: INodeProperties[] = [
 						property: 'sendEmail',
 					},
 				},
-				description: 'Whether Bloomy Earth sends the certificate by email',
+				description: 'Whether Bloomy Earth sends the certificate by email. Defaults to true.',
 			},
 		],
 	},
@@ -142,22 +151,31 @@ export const treePlantDescription: INodeProperties[] = [
  * object has to be left out when the trees are not a gift. That cannot be expressed with
  * a per-field route, so the body is completed here.
  */
-export async function addGiftToBody(
+export function addGiftToBody(
 	this: IExecuteSingleFunctions,
 	requestOptions: IHttpRequestOptions,
 ): Promise<IHttpRequestOptions> {
 	if (this.getNodeParameter('plantFor') !== 'gift') {
-		return requestOptions;
+		return Promise.resolve(requestOptions);
+	}
+
+	const giftRecipientEmail = this.getNodeParameter('giftRecipientEmail') as string;
+
+	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(giftRecipientEmail)) {
+		throw new NodeOperationError(this.getNode(), 'The gift recipient email is not a valid address', {
+			description:
+				"Check the 'Recipient Email' parameter and use a full address, for example nathan@example.com",
+		});
 	}
 
 	const gift: IDataObject = {
 		giftRecipientName: this.getNodeParameter('giftRecipientName') as string,
-		giftRecipientEmail: this.getNodeParameter('giftRecipientEmail') as string,
+		giftRecipientEmail,
 	};
 
-	const giftMessage = this.getNodeParameter('giftMessage') as string;
-	if (giftMessage) {
-		gift.giftMessage = giftMessage;
+	const additionalFields = this.getNodeParameter('additionalFields') as IDataObject;
+	if (additionalFields.giftMessage) {
+		gift.giftMessage = additionalFields.giftMessage;
 	}
 
 	requestOptions.body = {
@@ -165,5 +183,5 @@ export async function addGiftToBody(
 		gift,
 	};
 
-	return requestOptions;
+	return Promise.resolve(requestOptions);
 }

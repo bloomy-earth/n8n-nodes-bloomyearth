@@ -1,6 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { certificateGetManyDescription } from './getAll';
-import { certificateGetDescription } from './get';
+import { certificateGetDescription, certificateSimplifyOutput } from './get';
 
 const showOnlyForCertificates = {
 	resource: ['certificate'],
@@ -19,12 +19,15 @@ export const certificateDescription: INodeProperties[] = [
 			{
 				name: 'Get',
 				value: 'get',
-				action: 'Get a certificate',
+				action: 'Get certificate',
 				description: 'Retrieve a single planting certificate by ID',
 				routing: {
 					request: {
 						method: 'GET',
 						url: '=/v1/certificates/{{ toPathSegment($parameter.certificateId) }}',
+					},
+					output: {
+						postReceive: certificateSimplifyOutput,
 					},
 				},
 			},

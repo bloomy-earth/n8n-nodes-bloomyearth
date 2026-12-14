@@ -18,7 +18,7 @@ export const activityDescription: INodeProperties[] = [
 			{
 				name: 'Create',
 				value: 'create',
-				action: 'Create an activity',
+				action: 'Create activity',
 				description: 'Post a new activity to the Bloomy Earth community',
 				routing: {
 					request: {

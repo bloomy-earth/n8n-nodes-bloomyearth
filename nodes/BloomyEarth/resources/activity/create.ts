@@ -15,6 +15,7 @@ export const activityCreateDescription: INodeProperties[] = [
 		},
 		default: '',
 		required: true,
+		placeholder: 'e.g. Monthly impact update',
 		routing: {
 			send: {
 				type: 'body',
@@ -35,6 +36,7 @@ export const activityCreateDescription: INodeProperties[] = [
 		},
 		default: '',
 		required: true,
+		placeholder: 'e.g. <p>We planted 120 trees this month.</p>',
 		routing: {
 			send: {
 				type: 'body',

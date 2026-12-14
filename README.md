@@ -20,8 +20,8 @@ Only an owner or admin of the n8n instance can install community nodes.
 
 The node is then available as **Bloomy Earth** in the nodes panel.
 
-Verified community nodes, including this one, can be discovered and installed
-directly from the nodes panel of n8n Cloud and self-hosted instances.
+Once verified by n8n, this node can be discovered and installed directly from
+the nodes panel of n8n Cloud and self-hosted instances.
 
 ### Requirements
 
@@ -67,11 +67,15 @@ Optional planting fields:
 - **Send Certificate Email** — whether Bloomy Earth emails the certificate
   (default `true`).
 
+Both tree operations return a certificate. **Simplify** is on by default and
+returns the ten most useful fields, with the project details flattened. Turn it
+off to get the raw API response.
+
 ### Certificate
 
 | Operation | Description |
 | --- | --- |
-| **Get** | Retrieve one certificate by ID. |
+| **Get** | Retrieve one certificate, chosen from a list or by ID. **Simplify** flattens the project details. |
 | **Get Many** | List the certificates of your organization, with pagination (Return All / Limit) and a summary or detail view. |
 
 ### Credit
@@ -100,25 +104,24 @@ Plant 10 trees and log the certificate:
 5. Connect a **Slack** node and send
    `Certificate: {{ $json.certificateLink }}`.
 
-The node returns the API response, for example:
+The node returns the certificate. With **Simplify** on (the default):
 
 ```json
 {
-  "success": true,
   "certificateId": 72367198438,
   "certificateLink": "https://www.bloomy.earth/certificate/72367198438/",
   "treesPlanted": 10,
   "creditsUsed": 10,
   "creditBalance": 140,
-  "projectInfo": {
-    "name": "Lake Victoria Agroforestry Project in Kenya",
-    "country": "Kenya",
-    "carbonOffsetKg": 500,
-    "reforestedAreaHa": 0.01
-  },
+  "projectName": "Lake Victoria Agroforestry Project in Kenya",
+  "country": "Kenya",
+  "carbonOffsetKg": 500,
   "isVcsCertified": false
 }
 ```
+
+Turn **Simplify** off to get the raw response, including the full `projectInfo`
+object and `giftSentTo`.
 
 ## Use with AI Agents
 
@@ -128,6 +131,29 @@ check credits or list certificates on request.
 
 Bloomy Earth is also available as a Model Context Protocol server at
 `https://mcp.bloomy.earth` for AI clients outside n8n.
+
+## Upgrading from 0.1.x
+
+Version 1.0.0 is a breaking release. Workflows built with 0.1.x need three
+changes:
+
+1. **Recreate the credential.** The API key is no longer used. Create a new
+   **Bloomy Earth API** credential with your username and an application
+   password, then select it on the node.
+2. **Remove `Organization ID`.** The organization now comes from the
+   authenticated user.
+3. **Reselect the operation.** The single `Operation` list became a
+   `Resource` + `Operation` pair:
+
+   | 0.1.x operation | 1.0.0 equivalent |
+   | --- | --- |
+   | Plant Trees | Tree → Plant Trees (Plant Type: Plant a Tree) |
+   | Plant Trees with `Is Gift` enabled | Tree → Plant Trees (Plant Type: Gift a Tree) |
+   | Offset by Tonne | Tree → Contribute a VCU |
+   | Get Credits | Credit → Get Balance |
+
+The `Is Gift` toggle is replaced by **Plant Type**, and VCS certification is now
+always enabled on contributions.
 
 ## Compatibility
 

@@ -30,7 +30,8 @@ export const certificateGetManyDescription: INodeProperties[] = [
 								view: '={{ ($parameter["filters"] && $parameter["filters"].view) || "summary" }}',
 							},
 						},
-						continue: '={{ $response.body.totalPages > $response.body.page }}',
+						continue:
+							'={{ $response.body.totalPages > $response.body.page && $response.body.items && $response.body.items.length > 0 }}',
 					},
 				},
 			},
@@ -100,14 +101,14 @@ export const certificateGetManyDescription: INodeProperties[] = [
 				default: 'summary',
 				options: [
 					{
-						name: 'Summary',
-						value: 'summary',
-						description: 'Lightweight response with the essential certificate fields',
-					},
-					{
 						name: 'Detail',
 						value: 'detail',
 						description: 'Full response including project and gift details',
+					},
+					{
+						name: 'Summary',
+						value: 'summary',
+						description: 'Lightweight response with the essential certificate fields',
 					},
 				],
 				routing: {
@@ -116,7 +117,7 @@ export const certificateGetManyDescription: INodeProperties[] = [
 						property: 'view',
 					},
 				},
-				description: 'Level of detail to return for each certificate',
+				description: 'Level of detail to return for each certificate. Defaults to summary.',
 			},
 		],
 	},

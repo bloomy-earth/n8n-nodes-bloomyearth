@@ -15,7 +15,8 @@ First stable release, built to n8n's verified community node standards.
 - Contribute VCS-certified VCUs, each one backed by 20 trees planted with a
   Bloomy Earth planting partner. VCS certification is always enabled and is not
   exposed as a parameter.
-- Get one or many certificates, with pagination and summary/detail views.
+- Get one or many certificates, with pagination and summary/detail views. A
+  single certificate can be picked from a list or entered by ID.
 - Get the tree credit balance of your organization.
 - Post an activity to the Bloomy Earth community.
 - Node can be used as a tool by n8n AI Agents.
