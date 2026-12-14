@@ -34,7 +34,7 @@ The node authenticates with **HTTP Basic Auth**, using your Bloomy Earth
 platform username and an **application password** (not your account password):
 
 1. Sign in to Bloomy Earth and open the
-   [Integration API](https://www.bloomy.earth/dashboard/#bloomy-integration-api)
+   [Integration API](https://www.bloomy.earth/dashboard/#integration-api)
    section of your dashboard.
 2. Generate an application password.
 3. In n8n, create a **Bloomy Earth API** credential with:

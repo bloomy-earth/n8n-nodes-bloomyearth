@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Correct the dashboard link for generating an application password.
+- Remove test screenshots that the build had copied into the published package.
+  No functional change.
+
 ## 1.0.0
 
 First stable release, built to n8n's verified community node standards.

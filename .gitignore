@@ -3,3 +3,8 @@ node_modules
 *.tsbuildinfo
 .DS_Store
 .env
+
+# Local test artifacts. The build copies static files from the project root into
+# dist, so anything left here would ship in the npm package.
+.playwright-mcp/
+/*.png
