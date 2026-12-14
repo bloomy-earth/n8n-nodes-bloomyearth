@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- Fix Gift Message never appearing when planting a gift, and Page never
+  appearing in the certificate filters. n8n evaluates the display conditions of
+  a field inside a collection against that collection, not against the
+  top-level parameters, so both conditions could never match. Gift Message is
+  now shown directly below the recipient fields, and Page is always available
+  in Filters.
+
 ## 1.0.1
 
 - Correct the dashboard link for generating an application password.

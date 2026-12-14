@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-bloomyearth",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Official n8n node for Bloomy Earth – plant trees, contribute to verified climate projects, and track tree credits and certificates.",
 	"license": "MIT",
 	"homepage": "https://bloomy.earth",

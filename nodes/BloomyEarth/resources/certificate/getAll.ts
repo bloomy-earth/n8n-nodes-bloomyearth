@@ -77,11 +77,6 @@ export const certificateGetManyDescription: INodeProperties[] = [
 				displayName: 'Page',
 				name: 'page',
 				type: 'number',
-				displayOptions: {
-					show: {
-						returnAll: [false],
-					},
-				},
 				typeOptions: {
 					minValue: 1,
 				},
@@ -92,7 +87,7 @@ export const certificateGetManyDescription: INodeProperties[] = [
 						property: 'page',
 					},
 				},
-				description: 'The page of results to return',
+				description: 'The page of results to return. Ignored when Return All is enabled.',
 			},
 			{
 				displayName: 'View',

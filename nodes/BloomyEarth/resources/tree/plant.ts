@@ -85,6 +85,20 @@ export const treePlantDescription: INodeProperties[] = [
 		placeholder: 'e.g. nathan@example.com',
 		description: 'Email address the gift certificate is sent to',
 	},
+	{
+		displayName: 'Gift Message',
+		name: 'giftMessage',
+		type: 'string',
+		displayOptions: {
+			show: showOnlyForTreeGift,
+		},
+		typeOptions: {
+			rows: 3,
+		},
+		default: '',
+		placeholder: 'e.g. A gift that grows!',
+		description: 'Personal message included in the gift email',
+	},
 ];
 
 export const treePlantAdditionalFields: INodeProperties[] = [
@@ -98,22 +112,6 @@ export const treePlantAdditionalFields: INodeProperties[] = [
 			show: showOnlyForTreePlant,
 		},
 		options: [
-			{
-				displayName: 'Gift Message',
-				name: 'giftMessage',
-				type: 'string',
-				displayOptions: {
-					show: {
-						plantFor: ['gift'],
-					},
-				},
-				typeOptions: {
-					rows: 3,
-				},
-				default: '',
-				placeholder: 'e.g. A gift that grows!',
-				description: 'Personal message included in the gift email',
-			},
 			{
 				displayName: 'Project ID',
 				name: 'projectId',
@@ -173,9 +171,9 @@ export function addGiftToBody(
 		giftRecipientEmail,
 	};
 
-	const additionalFields = this.getNodeParameter('additionalFields') as IDataObject;
-	if (additionalFields.giftMessage) {
-		gift.giftMessage = additionalFields.giftMessage;
+	const giftMessage = this.getNodeParameter('giftMessage') as string;
+	if (giftMessage) {
+		gift.giftMessage = giftMessage;
 	}
 
 	requestOptions.body = {
