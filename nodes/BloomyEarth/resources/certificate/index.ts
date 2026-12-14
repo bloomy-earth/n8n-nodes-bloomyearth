@@ -1,0 +1,58 @@
+import type { INodeProperties } from 'n8n-workflow';
+import { certificateGetManyDescription } from './getAll';
+import { certificateGetDescription } from './get';
+
+const showOnlyForCertificates = {
+	resource: ['certificate'],
+};
+
+export const certificateDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: {
+			show: showOnlyForCertificates,
+		},
+		options: [
+			{
+				name: 'Get',
+				value: 'get',
+				action: 'Get a certificate',
+				description: 'Retrieve a single planting certificate by ID',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '=/v1/certificates/{{ toPathSegment($parameter.certificateId) }}',
+					},
+				},
+			},
+			{
+				name: 'Get Many',
+				value: 'getAll',
+				action: 'Get many certificates',
+				description: 'Retrieve the planting certificates of your organization',
+				routing: {
+					request: {
+						method: 'GET',
+						url: '/v1/certificates',
+					},
+					output: {
+						postReceive: [
+							{
+								type: 'rootProperty',
+								properties: {
+									property: 'items',
+								},
+							},
+						],
+					},
+				},
+			},
+		],
+		default: 'getAll',
+	},
+	...certificateGetDescription,
+	...certificateGetManyDescription,
+];
